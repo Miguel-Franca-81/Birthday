@@ -1,0 +1,372 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4d79ff 0%, #00c6ff 50%, #7b61ff 100%);
+    background-size: 200% 200%;
+    animation: fundo-suave 12s ease infinite;
+    overflow-x: hidden;
+}
+
+@keyframes fundo-suave {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.cartao {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    padding: 36px 28px 30px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(180deg, #fff5f5 0%, #ffdcdc 100%);
+    animation: entrar-cartao 0.7s ease-out;
+}
+
+@keyframes entrar-cartao {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.btn-editar {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(224, 42, 42, 0.25);
+    color: #9e2a2a;
+    font-size: 12px;
+    font-family: 'Poppins', sans-serif;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-editar:hover {
+    background: #ffffff;
+    transform: scale(1.04);
+}
+
+.titulo {
+    font-family: 'Berkshire Swash', cursive;
+    font-size: clamp(28px, 6vw, 40px);
+    color: #d92626;
+    margin-top: 12px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(217, 38, 38, 0.12);
+}
+
+.subtitulo {
+    font-family: 'Chilanka', cursive;
+    font-size: clamp(17px, 4vw, 20px);
+    color: #3a2323;
+    margin-bottom: 26px;
+    line-height: 1.4;
+}
+
+/* Estrutura do Bolo */
+.bolo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 18px auto 28px;
+    width: 100%;
+    max-width: 320px;
+}
+
+.velas {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: -1px;
+    z-index: 2;
+}
+
+.conjunto-velas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.vela {
+    width: 11px;
+    height: 36px;
+    border-radius: 3px 3px 0 0;
+    background: repeating-linear-gradient(
+        -45deg,
+        #ffffff,
+        #ffffff 4px,
+        #ff6b81 4px,
+        #ff6b81 8px
+    );
+    box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.12);
+    position: relative;
+}
+
+/* Pavio pequeno */
+.vela::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 4px;
+    background-color: #2c1e1e;
+}
+
+.chama {
+    width: 13px;
+    height: 22px;
+    margin-bottom: 2px;
+    background: radial-gradient(circle at 50% 70%, #fff7b2 0%, #ffcc00 45%, #ff7700 95%);
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    box-shadow: 0 0 12px rgba(255, 213, 0, 0.9), 0 0 24px rgba(255, 136, 0, 0.65);
+    transform-origin: bottom center;
+    animation: balancar-chama 0.65s infinite alternate ease-in-out;
+}
+
+.chama1 { animation-delay: 0.1s; }
+.chama2 { animation-delay: 0.3s; }
+.chama3 { animation-delay: 0.5s; }
+.chama4 { animation-delay: 0.2s; }
+.chama5 { animation-delay: 0.45s; }
+
+.chama.apagar {
+    opacity: 0;
+    transform: scale(0.1) translateY(-8px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+@keyframes balancar-chama {
+    0% {
+        transform: rotate(-6deg) scale(1);
+    }
+    50% {
+        transform: rotate(6deg) scale(1.06, 1.12);
+    }
+    100% {
+        transform: rotate(-3deg) scale(0.96, 1.02);
+    }
+}
+
+/* Camadas do bolo com cobertura e recheio */
+.camada {
+    position: relative;
+    height: 48px;
+    background: linear-gradient(180deg, #4b1d1d 0%, #311212 100%);
+    border-radius: 12px 12px 6px 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+}
+
+/* Faixa de recheio no meio da camada */
+.camada::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56%;
+    height: 6px;
+    background-color: #ff9eb5;
+    opacity: 0.9;
+}
+
+/* Cobertura cremosa no topo de cada camada */
+.cobertura {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: linear-gradient(180deg, #fff5f7 0%, #ffc2d1 100%);
+    border-radius: 12px 12px 8px 8px;
+}
+
+.camada-topo {
+    width: 48%;
+    z-index: 3;
+}
+
+.camada-meio {
+    width: 64%;
+    margin-top: -2px;
+    z-index: 2;
+}
+
+.camada-base {
+    width: 80%;
+    margin-top: -2px;
+    z-index: 1;
+}
+
+.prato {
+    width: 92%;
+    height: 12px;
+    background: linear-gradient(180deg, #ffffff 0%, #d9e2ec 100%);
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Botões */
+.acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#btn-comemorar {
+    padding: 13px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 6px 16px rgba(40, 167, 69, 0.35);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#btn-comemorar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.45);
+    filter: brightness(1.04);
+}
+
+#btn-comemorar:active {
+    transform: translateY(0);
+}
+
+.btn-secundario {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    color: #5c2b2b;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(92, 43, 43, 0.2);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secundario:hover {
+    background-color: #ffffff;
+}
+
+/* Aviso visual de volume */
+.aviso-som {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #4a2525;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.aviso-som.visivel {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Modal personalizado para o nome */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-caixa {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.modal-caixa h2 {
+    font-family: 'Berkshire Swash', cursive;
+    font-size: 24px;
+    color: #d92626;
+    margin-bottom: 14px;
+}
+
+.modal-caixa input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #f3c6c6;
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 16px;
+}
+
+.modal-caixa input:focus {
+    border-color: #d92626;
+}
+
+.modal-botoes {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.modal-botoes button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    background-color: #d92626;
+    color: #ffffff;
+}
+
+.modal-botoes button.btn-cancelar {
+    background-color: #e2e8f0;
+    color: #334155;
+}

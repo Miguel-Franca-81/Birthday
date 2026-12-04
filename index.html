@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversário! 🎉</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Chilanka&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Partículas decorativas sutis no fundo -->
+    <div class="fundo-brilho" aria-hidden="true"></div>
+
+    <main class="cartao">
+        <!-- Botão discreto para editar o nome sem depender só do prompt -->
+        <button id="btn-editar-nome" class="btn-editar" type="button" title="Alterar nome do aniversariante">
+            ✏️ Alterar nome
+        </button>
+
+        <!-- Mensagem principal -->
+        <h1 class="titulo">Parabéns, <span id="nome-pessoa">Aniversariante</span>! 🎉</h1>
+        <p class="subtitulo">Que o seu dia seja especial, iluminado e cheio de alegria!</p>
+
+        <!-- Estrutura do Bolo -->
+        <div class="bolo" aria-label="Bolo de aniversário com velas">
+            <div class="velas">
+                <div class="conjunto-velas">
+                    <div class="chama chama1"></div>
+                    <div class="vela"></div>
+                </div>
+                <div class="conjunto-velas">
+                    <div class="chama chama2"></div>
+                    <div class="vela"></div>
+                </div>
+                <div class="conjunto-velas">
+                    <div class="chama chama3"></div>
+                    <div class="vela"></div>
+                </div>
+                <div class="conjunto-velas">
+                    <div class="chama chama4"></div>
+                    <div class="vela"></div>
+                </div>
+                <div class="conjunto-velas">
+                    <div class="chama chama5"></div>
+                    <div class="vela"></div>
+                </div>
+            </div>
+
+            <div class="camada camada-topo">
+                <div class="cobertura"></div>
+            </div>
+            <div class="camada camada-meio">
+                <div class="cobertura"></div>
+            </div>
+            <div class="camada camada-base">
+                <div class="cobertura"></div>
+            </div>
+            <div class="prato"></div>
+        </div>
+
+        <!-- Botão principal de ação -->
+        <div class="acoes">
+            <button id="btn-comemorar" type="button">Assoprar as velas e comemorar! 🎂</button>
+            <button id="btn-mutar" class="btn-secundario" type="button" hidden>🔊 Pausar música</button>
+        </div>
+
+        <!-- Aviso visual de volume -->
+        <div id="aviso-som" class="aviso-som" role="status" aria-live="polite">
+            🔊 Dica: aumente o volume do seu dispositivo para curtir a música!
+        </div>
+    </main>
+
+    <!-- Modal simples para digitar o nome -->
+    <div id="modal-nome" class="modal-overlay" hidden>
+        <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+            <h2 id="modal-titulo">Quem está fazendo aniversário? 🎈</h2>
+            <input type="text" id="input-nome" placeholder="Digite o nome..." maxlength="30" autocomplete="off">
+            <div class="modal-botoes">
+                <button id="btn-salvar-nome" type="button">Confirmar</button>
+                <button id="btn-cancelar-nome" type="button" class="btn-cancelar">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biblioteca leve para confetes e script principal -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
