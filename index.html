@@ -3,98 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feliz Aniversário! 🎉</title>
+    <title>Feliz Aniversário</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Chilanka&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chilanka&display=swap" rel="stylesheet">
 </head>
-<body class="estado-inicial">
-
-    <!-- Camada de iluminação ambiente / clima escuro -->
-    <div class="luz-ambiente" aria-hidden="true"></div>
-    <div class="brilho-velas-ambiente" aria-hidden="true"></div>
+<body>
 
     <main class="cartao">
-        <!-- Botão discreto para editar o nome -->
-        <button id="btn-editar-nome" class="btn-editar" type="button" title="Alterar nome do aniversariante">
-            ✏️ Alterar nome
-        </button>
+        <!-- Mensagem principal -->
+        <h1 class="titulo">Parabéns, <span id="nome-pessoa"></span>! 🎉</h1>
+        <p class="subtitulo">Que o seu dia seja especial e cheio de alegria!</p>
 
-        <!-- Mensagem principal (fica oculta no escuro e aparece quando as luzes acendem!) -->
-        <header id="cabecalho-mensagem" class="mensagem-festa mensagem-oculta">
-            <h1 class="titulo">Feliz Aniversário, <span id="nome-pessoa">Aniversariante</span>! 🎉</h1>
-            <p class="subtitulo">Que o seu novo ciclo seja iluminado, inesquecível e cheio de alegria!</p>
-        </header>
-
-        <!-- Mensagem suave durante o escuro -->
-        <p id="frase-desejo" class="frase-desejo" aria-live="polite">
-            ✨ Faça um pedido enquanto a música toca... ✨
-        </p>
-
-        <!-- Estrutura do Bolo -->
-        <div class="bolo" aria-label="Bolo de aniversário com velas">
-            <div class="velas">
-                <div class="conjunto-velas">
-                    <div class="chama chama1"></div>
-                    <div class="vela"></div>
-                </div>
-                <div class="conjunto-velas">
-                    <div class="chama chama2"></div>
-                    <div class="vela"></div>
-                </div>
-                <div class="conjunto-velas">
-                    <div class="chama chama3"></div>
-                    <div class="vela"></div>
-                </div>
-                <div class="conjunto-velas">
-                    <div class="chama chama4"></div>
-                    <div class="vela"></div>
-                </div>
-                <div class="conjunto-velas">
-                    <div class="chama chama5"></div>
-                    <div class="vela"></div>
-                </div>
+    <!-- Estrutura do Bolo feito em HTML -->
+    <div class="bolo">
+        <div class="velas">
+            <div class="conjunto-velas">
+                <div class="chama chama1"></div>
+                <div class="vela"></div>
             </div>
-
-            <div class="camada camada-topo">
-                <div class="cobertura"></div>
+            <div class="conjunto-velas">
+                <div class="chama chama2"></div>
+                <div class="vela"></div>
             </div>
-            <div class="camada camada-meio">
-                <div class="cobertura"></div>
+            <div class="conjunto-velas">
+                <div class="chama chama3"></div>
+                <div class="vela"></div>
             </div>
-            <div class="camada camada-base">
-                <div class="cobertura"></div>
+             <div class="conjunto-velas">
+                <div class="chama chama4"></div>
+                <div class="vela"></div>
             </div>
-            <div class="prato"></div>
-        </div>
-
-        <!-- Botões de ação -->
-        <div class="acoes">
-            <button id="btn-comemorar" type="button">Apagar as luzes e tocar parabéns 🕯️🎶</button>
-            <button id="btn-pular-final" class="btn-secundario" type="button" hidden>🌬️ Assoprar velas agora</button>
-        </div>
-
-        <!-- Aviso visual de volume -->
-        <div id="aviso-som" class="aviso-som" role="status" aria-live="polite">
-            🔊 Aumente o volume do dispositivo e aproveite o momento!
-        </div>
-    </main>
-
-    <!-- Modal personalizado para digitar o nome -->
-    <div id="modal-nome" class="modal-overlay" hidden>
-        <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
-            <h2 id="modal-titulo">Quem está fazendo aniversário? 🎈</h2>
-            <input type="text" id="input-nome" placeholder="Digite o nome..." maxlength="30" autocomplete="off">
-            <div class="modal-botoes">
-                <button id="btn-salvar-nome" type="button">Confirmar</button>
-                <button id="btn-cancelar-nome" type="button" class="btn-cancelar">Cancelar</button>
+             <div class="conjunto-velas">
+                <div class="chama chama5"></div>
+                <div class="vela"></div>
             </div>
         </div>
+        <div class="camada camada-topo"></div>
+        <div class="camada camada-meio"></div>
+        <div class="camada camada-base"></div>
     </div>
 
-    <!-- Biblioteca leve para confetes e script principal -->
+       <!-- Botão de ação -->
+       <button id="btn-comemorar">Assoprar a vela e comemorar! 🎂</button>
+       <div id="aviso-som" class="aviso-som">🔊 Dica: aumente o volume do seu dispositivo para curtir a música!</div>
+    </main>
+
+    <!-- Biblioteca leve para confetes e nosso script -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script src="script.js"></script>
+    
 </body>
 </html>
