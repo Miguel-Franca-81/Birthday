@@ -9,20 +9,28 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Chilanka&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="estado-inicial">
 
-    <!-- Partículas decorativas sutis no fundo -->
-    <div class="fundo-brilho" aria-hidden="true"></div>
+    <!-- Camada de iluminação ambiente / clima escuro -->
+    <div class="luz-ambiente" aria-hidden="true"></div>
+    <div class="brilho-velas-ambiente" aria-hidden="true"></div>
 
     <main class="cartao">
-        <!-- Botão discreto para editar o nome sem depender só do prompt -->
+        <!-- Botão discreto para editar o nome -->
         <button id="btn-editar-nome" class="btn-editar" type="button" title="Alterar nome do aniversariante">
             ✏️ Alterar nome
         </button>
 
-        <!-- Mensagem principal -->
-        <h1 class="titulo">Parabéns, <span id="nome-pessoa">Aniversariante</span>! 🎉</h1>
-        <p class="subtitulo">Que o seu dia seja especial, iluminado e cheio de alegria!</p>
+        <!-- Mensagem principal (fica oculta no escuro e aparece quando as luzes acendem!) -->
+        <header id="cabecalho-mensagem" class="mensagem-festa mensagem-oculta">
+            <h1 class="titulo">Feliz Aniversário, <span id="nome-pessoa">Aniversariante</span>! 🎉</h1>
+            <p class="subtitulo">Que o seu novo ciclo seja iluminado, inesquecível e cheio de alegria!</p>
+        </header>
+
+        <!-- Mensagem suave durante o escuro -->
+        <p id="frase-desejo" class="frase-desejo" aria-live="polite">
+            ✨ Faça um pedido enquanto a música toca... ✨
+        </p>
 
         <!-- Estrutura do Bolo -->
         <div class="bolo" aria-label="Bolo de aniversário com velas">
@@ -61,19 +69,19 @@
             <div class="prato"></div>
         </div>
 
-        <!-- Botão principal de ação -->
+        <!-- Botões de ação -->
         <div class="acoes">
-            <button id="btn-comemorar" type="button">Assoprar as velas e comemorar! 🎂</button>
-            <button id="btn-mutar" class="btn-secundario" type="button" hidden>🔊 Pausar música</button>
+            <button id="btn-comemorar" type="button">Apagar as luzes e tocar parabéns 🕯️🎶</button>
+            <button id="btn-pular-final" class="btn-secundario" type="button" hidden>🌬️ Assoprar velas agora</button>
         </div>
 
         <!-- Aviso visual de volume -->
         <div id="aviso-som" class="aviso-som" role="status" aria-live="polite">
-            🔊 Dica: aumente o volume do seu dispositivo para curtir a música!
+            🔊 Aumente o volume do dispositivo e aproveite o momento!
         </div>
     </main>
 
-    <!-- Modal simples para digitar o nome -->
+    <!-- Modal personalizado para digitar o nome -->
     <div id="modal-nome" class="modal-overlay" hidden>
         <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
             <h2 id="modal-titulo">Quem está fazendo aniversário? 🎈</h2>
